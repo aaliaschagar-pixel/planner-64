@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Official Planner@64</title>
+<style>
+body{background:#0f172a;color:#e5e7eb;font-family:Arial;padding:20px}
+.day{background:#1e293b;padding:14px;border-radius:12px;margin-bottom:14px}
+.time{color:#93c5fd;font-weight:bold}
+button{padding:8px 14px;border-radius:8px;border:none;background:#38bdf8;font-weight:bold}
+</style>
+</head>
+<body>
+
+<h1>Class 6 Interactive Study Planner (Jan 1 – Jan 14)</h1>
+<p id="progress"></p>
+<button onclick="localStorage.clear();location.reload()">Reset All</button>
+<div id="planner"></div>
+
+<script>
+const days = [
+["1 Jan", "SST ch-3", "Science portfolio"],
+["2 Jan", "Finish both", "Science ch-5"],
+["3 Jan", "Science ch-5", "Math ch-12"],
+["4 Jan", "Math ch-12", "Science ch-12"],
+["5 Jan", "Science ch-12", "Review maths ch-9"],
+["6 Jan", "Review SST ch-3", "Review science ch-5"],
+["7 Jan", "Review science ch-12", "Review maths ch-12"],
+["8 Jan", "Math ch-14", "Punjabi counting"],
+["9 Jan", "Punjabi counting", "Hindi 2 topics"],
+["10 Jan", "Punjabi 2 topics", "Complete work"],
+["11 Jan", "Science SEA", "Complete work"],
+["12 Jan", "Catch up", "Science SEA"],
+["13 Jan", "Review 2 Punjabi topics", "Review 2 Hindi topics"],
+["14 Jan", "Review math ch-14", "Review Punjabi counting"],
+];
+
+const planner=document.getElementById("planner");
+let total=0,done=0;
+
+days.forEach((d,i)=>{
+  const div=document.createElement("div");
+  div.className="day";
+  div.innerHTML=`<h3>${d[0]}</h3>`;
+  for(let j=1;j<=2;j++){
+    total++;
+    const key=`${i}-${j}`;
+    const c=localStorage.getItem(key)==="1";
+    if(c)done++;
+    div.innerHTML+=`
+    <div>
+    <input type="checkbox" ${c?"checked":""}
+    onchange="localStorage.setItem('${key}',this.checked?1:0);location.reload()">
+    <span class="time">Study:</span> ${d[j]}
+    </div>`;
+  }
+  planner.appendChild(div);
+});
+
+document.getElementById("progress").innerText=
+`Progress: ${done}/${total} tasks completed`;
+</script>
+
+</body>
+</html>
+
